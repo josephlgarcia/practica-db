@@ -11,7 +11,7 @@ const conexion = mysql.createConnection({
     database: process.env.DB_NAME,
     user: process.env.DB_USER,
     password: process.env.DB_PASS
-})
+});
 
 
 app.use(cors());
@@ -29,6 +29,16 @@ app.get("/", (req, res) => {
         } else {
             res.send(html);
         }
+    });
+});
+
+app.get('/estudiantes', (req, res) => {
+    conexion.query('SELECT * FROM estudiantes;', (error, results) => {
+        if (error) {
+            res.status(500).send('error en la base de datos');
+            return;
+        }
+        res.json(results);
     });
 });
 
